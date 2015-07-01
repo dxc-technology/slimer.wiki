@@ -14,3 +14,14 @@ It includes documentation for:
 * [Assumptions and Prerequisites](Assumptions-and-Prerequisites) 
 * [Configuring & Running the Slimer Ansible Playbook](Configuration for Site Deployment)
 
+# How to use Slimer
+
+## 1. Create the AutoDeployNode
+
+The AutoDeployNode will contain all the necessary automation resources to use Slimer. See the [AutoDeployNode](AutoDeployNode) documentation for detailed information on creating this node.
+
+Once created the AutoDeployNode will be responsible for all automation.
+
+## 2. Configure and Run the Site_deploy Ansible Playbook
+
+Slimer has configuration yaml files that need to be changed per your network and server environment.  See the [Configuration for Site Deployment](Configuration-for-Site-Deployment) for more specific details.
