@@ -1,11 +1,5 @@
 ## Overview
-The CSC Slimer project is a fork of the [abrezhnev/slimer](https://github.com/abrezhnev/slimer) to deploy the Red Hat Openstack Platform (Havanna and Icehouse) with high availability on base RHEL installations. The CSC Slimer fork has been modified to support Juno and combined with two other CSC projects to provide bare metal deployment of the RHEL OS and EMC ScaleIO storage.
-
-Project [Wiley](https://github.com/csc/wiley) provides the bare metal deployment of RHEL OS.
-
-Project Slimer deploys RHEL OSP as described here.
-
-Project [Ansible-scaleio](https://github.com/csc/ansible-scaleio) will deploy EMC ScaleIO.
+The CSC Slimer project is a fork of the [abrezhnev/slimer](https://github.com/abrezhnev/slimer) to deploy the Red Hat Openstack Platform (Havanna and Icehouse) with high availability on base RHEL installations. The CSC Slimer fork has been modified to support Juno.
 
 The current project deploys a single RHEL OSP instance which includes three controller nodes, three compute nodes, three storage nodes and three EMC ScaleIO nodes. (more can be done as needed by modifying the configuration files).
 
@@ -18,9 +12,9 @@ It includes documentation for:
 
 # How to use Slimer
 
-## 1. Create the AutoDeployNode
+## 1. AutoDeployNode
 
-The AutoDeployNode will contain all the necessary automation resources to use Slimer. See the [AutoDeployNode](AutoDeployNode) documentation for detailed information on creating this node.
+The AutoDeployNode will contain all the necessary automation resources to use Slimer. It can be an existing node that gets automation resources installed or it can be a dedicated node. See the [AutoDeployNode](AutoDeployNode) documentation for detailed information on creating a dedicated node.
 
 Once created the AutoDeployNode will be responsible for all automation.
 
