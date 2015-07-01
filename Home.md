@@ -5,7 +5,6 @@ Project [Wiley](https://github.com/csc/wiley) provides the bare metal deployment
 Project Slimer deploys RHOSP as described here.
 Project [Ansible-scaleio](https://github.com/csc/ansible-scaleio) will deploy EMC ScaleIO.
 
-
 This wiki contains documentation for the Slimer project.
 
 It includes documentation for:
