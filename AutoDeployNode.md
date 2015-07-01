@@ -1,15 +1,15 @@
 ## Overview
-The AutoDeployNode will contain all the necessary automation resources to use Slimer. This node can be deployed either as a virtual machine or on physical hardware. It must be deployed with access to the same management network that the physical servers reside on. It is recommended to deploy this node using a small physical server or device (ie NUK). It is recommended that the AutoDeployNode be a dedicated node. 
+The AutoDeployNode will contain all the necessary automation resources to use Slimer. This node can be deployed as a virtual machine, on dedicated physical hardware or on an existing RHEL node. It must be deployed with access to the same management network that the physical servers reside on. It is recommended to deploy this node using a small physical server or device (ie NUK). It is recommended that the AutoDeployNode be a dedicated node. 
 
-The AutoDeployNode will use the open-source projects [Hanlon](https://github.com/csc/Hanlon/wiki), [Docker](https://github.com/docker/docker) and [Ansible](https://github.com/ansible/ansible) for deployments. Hanlon is used for bare metal OS installation. It runs as a portable app inside a Docker container. Ansible is the automation language used to configure and deploy the environment.   
+If the AutoDeployNode is to be installed on an existing RHEL node skip to the "Install Required OS Packages" section
+ 
+The dedicated AutoDeployNode will require a fresh RHEL OS install along with the automation resources.
 
 The AutoDeployNode is:
 * An initial Automation RHEL OSP deployment
-* Installed on a small device which is plugged in to the PXE Network
-* Built prior to arriving at the deployment site in cases where Internet access is not available
+* Installed on a small device which is plugged in to the Management Network
 * Temporary and only used for deployment
 * Built from script from source control
-* Uses Hanlon and other containers from DockerHub
 * Configuration is cloned from source control (don't have enterprise source control, yet)
 * Resources are pulled from cloud storage (where is this?)
 
