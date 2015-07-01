@@ -1,6 +1,6 @@
 This project has a few dependencies that must be met to be successful.
 
-# AutoDeployNode
+## AutoDeployNode
 The AutoDeployNode will contain all the necessary automation resources to use Slimer. 
 It has the following requirements:
 
@@ -10,13 +10,13 @@ It has the following requirements:
 * At least 50GB of available disk space
 * Red Hat user account with a valid subscription attached (to download the iso)
 
-# Target Deployment Environment
+## Target Deployment Environment
 The target deployment environment is all the physical servers where RHEL OSP will be deployed. They need to be configured as follows:
 
 * The physical hardware has been installed with RHEL and connected to the network
 * The target servers are accessible from the Management Network
 
-# Network Requirements
+## Network Requirements
 There are numerous network requirements for the deployment:
 * DNS server IP addresses need to be provided
 * NTP server IP address needs to be provided
