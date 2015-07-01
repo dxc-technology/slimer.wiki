@@ -22,6 +22,6 @@ The AutoDeployNode will contain all the necessary automation resources to use Sl
 
 Once created the AutoDeployNode will be responsible for all automation.
 
-## 2. Configure and Run the Site_deploy Ansible Playbook
+## 2. Configure and Run the Slimer Ansible Playbook
 
 Slimer has configuration yaml files that need to be changed per your network and server environment.  See the [Configuration for Site Deployment](Configuration-for-Site-Deployment) for more specific details.
