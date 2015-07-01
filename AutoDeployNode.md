@@ -1,5 +1,5 @@
 ## Overview
-The AutoDeployNode will contain all the necessary automation resources to use Wiley. This node can be deployed either as a virtual machine or on physical hardware. It must be deployed with access to the same management network that the physical servers reside on. It is recommended to deploy this node using a small physical server or device (ie NUK). It is recommended that the AutoDeployNode be a dedicated node. 
+The AutoDeployNode will contain all the necessary automation resources to use Slimer. This node can be deployed either as a virtual machine or on physical hardware. It must be deployed with access to the same management network that the physical servers reside on. It is recommended to deploy this node using a small physical server or device (ie NUK). It is recommended that the AutoDeployNode be a dedicated node. 
 
 The AutoDeployNode will use the open-source projects [Hanlon](https://github.com/csc/Hanlon/wiki), [Docker](https://github.com/docker/docker) and [Ansible](https://github.com/ansible/ansible) for deployments. Hanlon is used for bare metal OS installation. It runs as a portable app inside a Docker container. Ansible is the automation language used to configure and deploy the environment.   
 
@@ -83,10 +83,10 @@ subscription-manager repos --enable=rhel-7-server-optional-rpms
 ```
 
 ## Install Required OS Packages
-Next install the following support tools; gcc, python development tools, git, docker, wget, ipmitool, ntp, dhcp and sshpass.
+Next install the following support tools; gcc, python development tools, git, wget, ntp, dhcp and sshpass.
 
 ```bash
-yum install -y gcc python-devel git docker wget ipmitool ntp dhcp epel-release 
+yum install -y gcc python-devel git wget ntp dhcp epel-release 
 yum install -y sshpass docker-python
 ```
 
@@ -104,44 +104,6 @@ UserKnownHostsFile=/dev/null
 Then run:
 ```bash
 chmod 600 ~/.ssh/config
-```
-
-## Create Deployment Directories
-Now create the directories for Hanlon and the deployment.
-
-```bash
-mkdir /opt/hanlon
-mkdir /opt/hanlon/image
-mkdir /opt/deploy
-```
-
-## Firewall Configuration
-The following rules are added so that the hanlon server inside the container can reach back
- to itself using the host IP. They also allow the hanlon-client container
- to access the hanlon-server container using the host IP. The 'reload' must be
- done BEFORE starting the docker service and containers because reloading the
- firewall drops all the rules added by docker for the docker0 bridge
-
-```bash
-firewall-cmd --permanent --zone=public --add-port=67/udp
-firewall-cmd --permanent --zone=public --add-port=68/udp
-firewall-cmd --permanent --zone=public --add-port=69/udp
-firewall-cmd --permanent --zone=public --add-port=8099/tcp
-firewall-cmd --permanent --zone=public --add-port=8026/tcp
-firewall-cmd --reload
-```
-
-## Docker Operations
-Next the Docker service needs to be started and enabled. Once Docker is running pull the Mongo, Hanlon, Hanlon-Client and ATFTPD containers.
-
-```bash
-systemctl start docker
-systemctl enable docker
-docker pull mongo
-docker pull cscdock/hanlon
-docker pull cscdock/atftpd
-docker pull cscdock/hanlon-client
-chcon -Rt svirt_sandbox_file_t /opt/hanlon
 ```
 
 ## Install Ansible
