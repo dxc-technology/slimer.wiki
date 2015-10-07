@@ -2,6 +2,7 @@
 
 Slimer uses a couple of custom ansible modules that are found in `library/`
 
+```
 module: iptables
 short_description: appends iptables rules to a run time configuration and saves the resulting iptables rule chain to disk
 options:
@@ -23,3 +24,4 @@ options:
     chain:
         required: false
         default: 'INPUT'
+```
